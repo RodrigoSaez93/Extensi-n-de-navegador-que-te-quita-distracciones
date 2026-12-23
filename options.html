@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foco — Bloqueo por horario</title>
+    <link rel="icon" type="image/png" href="icons/icon32.png" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/options.css" />
+  </head>
+  <body class="options-page">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="options.html" aria-label="Foco, inicio">
+          <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+            <rect x="4" y="4" width="120" height="120" rx="31" fill="#1F4D3F" />
+            <circle cx="64" cy="67" r="34" fill="none" stroke="#FFF9EE" stroke-width="11" />
+            <path d="M64 46V67.5L79 77.5" fill="none" stroke="#FFF9EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="64" cy="67" r="6.5" fill="#F26B3A" />
+            <circle cx="103" cy="25" r="8" fill="#F26B3A" stroke="#1F4D3F" stroke-width="4" />
+          </svg>
+          <span class="brand-name">Foco</span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <span class="header-tagline">Bloqueo por horario</span>
+        <div class="header-status" id="header-status" data-tone="idle">
+          <span class="header-status-dot" aria-hidden="true"></span>
+          <span id="header-status-text">Cargando…</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap options-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Tu atención, a tu ritmo</p>
+          <h1 id="hero-title">Menos ruido.<br /><em>Más foco.</em></h1>
+          <p class="hero-lead">
+            Elige qué sitios te distraen y los días y horas en que prefieres no tenerlos a mano.
+            Foco se encarga del resto.
+          </p>
+        </div>
+        <div class="hero-stats" aria-label="Resumen de tu actividad">
+          <div class="stat-card">
+            <span class="stat-label">Bloqueando ahora</span>
+            <strong id="stat-blocking">0</strong>
+            <span class="stat-sub" id="stat-blocking-sub">sitios configurados</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Intentos hoy</span>
+            <strong id="stat-attempts">0</strong>
+            <span class="stat-sub" id="stat-attempts-sub">hasta ahora</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Usos de gracia</span>
+            <strong id="stat-graces">0 / 2</strong>
+            <span class="stat-sub" id="stat-graces-sub">usos disponibles</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="global-grace" id="global-grace-banner" hidden>
+        <span class="global-grace-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.2V12l3.2 2" />
+          </svg>
+        </span>
+        <div class="global-grace-copy">
+          <strong>Modo gracia activo</strong>
+          <span>Los bloqueos están en pausa y volverán solos al terminar.</span>
+        </div>
+        <span class="global-grace-pill" id="global-grace-countdown">5:00</span>
+      </div>
+
+      <div class="options-grid">
+        <section class="panel add-panel" aria-labelledby="add-title">
+          <div class="panel-head">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <div>
+              <h2 id="add-title">Añadir un bloqueo</h2>
+              <p>Un dominio, siete días y los tramos que quieras.</p>
+            </div>
+          </div>
+
+          <form id="add-form" novalidate autocomplete="off">
+            <div class="field">
+              <label for="domain-input">Dominio o URL</label>
+              <div class="input-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M3.5 12h17M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" />
+                </svg>
+                <input
+                  id="domain-input"
+                  name="domain"
+                  type="text"
+                  inputmode="url"
+                  placeholder="youtube.com"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  aria-describedby="domain-hint domain-error"
+                />
+              </div>
+              <p class="hint" id="domain-hint">
+                Incluye los subdominios automáticamente. Si pegas una URL, extraemos el dominio.
+              </p>
+              <p class="error-text" id="domain-error" role="alert" hidden></p>
+            </div>
+
+            <fieldset class="schedule-fieldset">
+              <legend>Horario semanal</legend>
+              <div id="add-schedule-editor"></div>
+              <p class="hint">
+                Si la hora de fin es anterior a la de inicio, el bloqueo continúa al día siguiente.
+              </p>
+            </fieldset>
+
+            <p class="error-text form-error" id="add-error" role="alert" hidden></p>
+
+            <button class="btn btn--primary btn--block" id="add-submit" type="submit">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span>Añadir bloqueo</span>
+            </button>
+
+            <p class="permission-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3.2 5 6v5.2c0 4.3 2.8 7.7 7 9.6 4.2-1.9 7-5.3 7-9.6V6l-7-2.8Z" />
+                <path d="m9.2 12 2 2 3.6-3.8" />
+              </svg>
+              <span>Foco solo pide acceso al sitio que añades, en ese momento.</span>
+            </p>
+          </form>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-title">
+          <div class="panel-head panel-head--row">
+            <div class="panel-head-group">
+              <span class="step-badge step-badge--soft" aria-hidden="true">2</span>
+              <div>
+                <h2 id="list-title">Tus bloqueos</h2>
+                <p id="list-subtitle">Cargando…</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="blocklist" id="blocklist">
+            <div class="skeleton-card" aria-hidden="true">
+              <span class="sk sk-avatar"></span>
+              <div class="sk-lines"><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+            </div>
+            <div class="skeleton-card" aria-hidden="true">
+              <span class="sk sk-avatar"></span>
+              <div class="sk-lines"><span class="sk sk-title"></span><span class="sk sk-sub"></span></div>
+            </div>
+          </div>
+
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-illustration" aria-hidden="true">
+              <svg width="136" height="112" viewBox="0 0 136 112" fill="none">
+                <circle cx="68" cy="56" r="50" fill="#F4EEE2" />
+                <circle cx="68" cy="56" r="35" fill="#FFFDF8" stroke="#D8CEBD" stroke-width="2" stroke-dasharray="4 5" />
+                <circle cx="68" cy="56" r="22" fill="#E2EFE8" />
+                <path d="M68 44v13l9 6" stroke="#1F4D3F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="68" cy="56" r="3" fill="#F26B3A" />
+                <circle cx="106" cy="25" r="6" fill="#F26B3A" />
+                <circle cx="27" cy="83" r="4" fill="#C9A57F" />
+              </svg>
+            </div>
+            <h3>Tu lista está esperando.</h3>
+            <p>
+              Añade el primer dominio y decide cuándo quieres mantenerlo fuera. Puedes cambiar el
+              horario tantas veces como quieras.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer-inner">
+        <span>Foco guarda tus horarios y estadísticas solo en este navegador.</span>
+        <span class="footer-badge">Sin cuentas · Sin servidores</span>
+      </div>
+    </footer>
+
+    <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-dialog-title">
+      <form method="dialog" class="dialog-card">
+        <div class="dialog-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M9.5 7V4.8h5V7M6.5 7l.8 12.2h9.4L17.5 7M10 11v4.5M14 11v4.5" />
+          </svg>
+        </div>
+        <h2 id="delete-dialog-title">¿Eliminar este bloqueo?</h2>
+        <p id="delete-dialog-text"></p>
+        <p class="dialog-note">
+          Se quitará el permiso de acceso a ese sitio. Las estadísticas ya registradas se conservan
+          hasta que caduquen.
+        </p>
+        <div class="dialog-actions">
+          <button class="btn btn--ghost" type="submit" value="cancel">Cancelar</button>
+          <button class="btn btn--danger" type="submit" value="confirm">Eliminar bloqueo</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

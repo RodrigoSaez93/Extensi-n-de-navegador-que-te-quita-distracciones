@@ -1,0 +1,10 @@
+{
+  "name": "foco-bloqueo-por-horario",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Extensión Manifest V3 para bloquear sitios por horario.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

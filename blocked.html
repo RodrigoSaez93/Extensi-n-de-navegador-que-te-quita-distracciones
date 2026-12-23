@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sitio bloqueado · Foco</title>
+    <link rel="icon" type="image/png" href="icons/icon32.png" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/blocked.css" />
+  </head>
+  <body class="blocked-page">
+    <header class="blocked-top">
+      <a class="brand brand--light" href="options.html" target="_blank" rel="noopener" aria-label="Foco, abrir mis horarios">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+          <rect x="4" y="4" width="120" height="120" rx="31" fill="#FFF9EE" />
+          <circle cx="64" cy="67" r="34" fill="none" stroke="#1F4D3F" stroke-width="11" />
+          <path d="M64 46V67.5L79 77.5" fill="none" stroke="#1F4D3F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="64" cy="67" r="6.5" fill="#F26B3A" />
+          <circle cx="103" cy="25" r="8" fill="#F26B3A" stroke="#FFF9EE" stroke-width="4" />
+        </svg>
+        <span class="brand-name">Foco</span>
+      </a>
+      <span class="top-note">Bloqueo por horario</span>
+    </header>
+
+    <main class="blocked-shell">
+      <section class="blocked-card" id="blocked-card">
+        <div class="loading-state" id="loading-state" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Comprobando tu horario…</span>
+        </div>
+
+        <div class="card-content" id="card-content" hidden>
+          <div class="lock-badge" id="lock-badge" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4.5" y="10.5" width="15" height="10.5" rx="3" />
+              <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" />
+              <circle cx="12" cy="15.8" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+
+          <p class="eyebrow" id="eyebrow">Sitio bloqueado</p>
+          <h1 id="headline">Este sitio está en pausa.</h1>
+          <p class="lead" id="lead"></p>
+
+          <div class="schedule-chip" id="schedule-chip" hidden>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7.2V12l3.2 2" />
+            </svg>
+            <span id="schedule-chip-text"></span>
+          </div>
+
+          <div class="attempts-panel" id="attempts-panel">
+            <div class="attempts-main">
+              <p class="panel-label">Intentos hoy</p>
+              <p class="attempts-number" id="attempts-total">0</p>
+              <p class="attempts-caption">en todos los sitios</p>
+            </div>
+            <div class="attempts-side">
+              <p class="panel-label">En este sitio</p>
+              <p class="attempts-side-number" id="attempts-site">0</p>
+              <p class="attempts-caption attempts-domain" id="attempts-domain"></p>
+            </div>
+          </div>
+
+          <div class="grace-panel" id="grace-panel" hidden>
+            <div class="grace-copy">
+              <div class="grace-heading">
+                <span class="grace-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7.2V12l3.2 2" />
+                  </svg>
+                </span>
+                <h2 id="grace-title">5 minutos de gracia</h2>
+              </div>
+              <p class="grace-description" id="grace-description">
+                Si lo necesitas justo ahora, te dejo pasar un momento. Solo puedes usar esta salida dos veces al día.
+              </p>
+              <div class="grace-uses">
+                <span class="use-dots" id="grace-dots" aria-hidden="true">
+                  <span class="use-dot"></span>
+                  <span class="use-dot"></span>
+                </span>
+                <span id="grace-uses-text">Te quedan 2 de 2 usos hoy</span>
+              </div>
+            </div>
+            <button class="grace-button" id="grace-button" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 5.5v13l10-6.5-10-6.5Z" />
+              </svg>
+              <span id="grace-button-label">5 min de gracia</span>
+            </button>
+          </div>
+
+          <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+
+          <div class="blocked-actions">
+            <button class="btn-secondary" id="back-button" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m11 18-6-6 6-6" />
+              </svg>
+              Volver atrás
+            </button>
+            <button class="btn-primary" id="continue-button" type="button" hidden>Continuar al sitio</button>
+            <a class="btn-primary" id="primary-link" href="options.html" target="_blank" rel="noopener" hidden>Abrir mis horarios</a>
+            <button class="text-button" id="close-button" type="button">Cerrar pestaña</button>
+            <a class="text-link" id="settings-link" href="options.html" target="_blank" rel="noopener">Mis horarios</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="blocked-footer">Tus horarios y estadísticas se quedan en este navegador.</footer>
+
+    <script type="module" src="blocked.js"></script>
+  </body>
+</html>

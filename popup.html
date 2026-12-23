@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Foco</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/popup.css" />
+  </head>
+  <body class="popup">
+    <header class="popup-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true">
+          <rect x="4" y="4" width="120" height="120" rx="31" fill="#1F4D3F" />
+          <circle cx="64" cy="67" r="34" fill="none" stroke="#FFF9EE" stroke-width="11" />
+          <path d="M64 46V67.5L79 77.5" fill="none" stroke="#FFF9EE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="64" cy="67" r="6.5" fill="#F26B3A" />
+          <circle cx="103" cy="25" r="8" fill="#F26B3A" stroke="#1F4D3F" stroke-width="4" />
+        </svg>
+        <span class="brand-name">Foco</span>
+      </div>
+      <a class="icon-button" href="options.html" target="_blank" rel="noopener" title="Configurar bloqueos" aria-label="Configurar bloqueos">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2" />
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.54a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.65a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.46 9v.01A1.7 1.7 0 0 0 21 10h.09a2 2 0 1 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z" />
+        </svg>
+      </a>
+    </header>
+
+    <main class="popup-main" id="popup-main">
+      <section class="today-card" aria-labelledby="today-label">
+        <div class="today-top">
+          <span class="status-pill" id="status-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span id="status-pill-text">Cargando…</span>
+          </span>
+          <span class="today-date" id="today-date"></span>
+        </div>
+        <div class="today-body">
+          <div>
+            <p class="today-label" id="today-label">Intentos hoy</p>
+            <p class="today-number" id="attempts-today">0</p>
+          </div>
+          <p class="today-note" id="today-note"></p>
+        </div>
+        <div class="grace-banner" id="grace-banner" hidden>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7.2V12l3.2 2" />
+          </svg>
+          <div class="grace-banner-copy">
+            <strong>Gracia activa</strong>
+            <span>Los bloqueos vuelven al terminar</span>
+          </div>
+          <span class="grace-countdown" id="grace-countdown">5:00</span>
+        </div>
+      </section>
+
+      <section class="chart-card" aria-labelledby="chart-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Tu semana</p>
+            <h2 id="chart-title">Últimos 7 días</h2>
+          </div>
+          <div class="week-total">
+            <strong id="week-total">0</strong>
+            <span id="week-total-unit">intentos</span>
+          </div>
+        </div>
+        <div class="chart" id="chart" role="img" aria-label="Intentos por día en los últimos 7 días"></div>
+        <div class="chart-footer">
+          <span id="week-range"></span>
+          <span><strong id="week-graces">0</strong> <span id="week-graces-unit">usos de gracia</span></span>
+        </div>
+      </section>
+
+      <section class="top-card" id="top-card" aria-labelledby="top-title" hidden>
+        <div class="section-head section-head--compact">
+          <h2 id="top-title">Más bloqueados</h2>
+          <span class="section-meta">últimos 7 días</span>
+        </div>
+        <ul class="top-list" id="top-list"></ul>
+      </section>
+
+      <p class="empty-note" id="empty-note" hidden>
+        Aún no bloqueas ningún sitio. <a href="options.html" target="_blank" rel="noopener">Crea tu primer bloqueo</a>.
+      </p>
+
+      <p class="error-note" id="error-note" hidden>
+        No se pudieron cargar los datos. <button type="button" id="retry-button">Reintentar</button>
+      </p>
+    </main>
+
+    <footer class="popup-footer">
+      <a class="footer-link" href="options.html" target="_blank" rel="noopener">
+        <span>Configurar bloqueos</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m13 6 6 6-6 6" />
+        </svg>
+      </a>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
